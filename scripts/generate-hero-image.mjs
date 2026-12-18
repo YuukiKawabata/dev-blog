@@ -9,7 +9,7 @@ import sharp from 'sharp';
 /**
  * Generate a hero image and save it as public/images/hero/<slug>.webp.
  *
- * OpenAI (gpt-image-1.5) is the default provider — its images/generations
+ * OpenAI (gpt-image-2.6-flare) is the default provider — its images/generations
  * API is stable and well-documented. Gemini (gemini-3.1-flash-image) is kept
  * as a fallback via --provider gemini; it needs Google AI Studio prepay
  * credits, not just a linked card, and uses a newer /v1beta/interactions
@@ -28,8 +28,8 @@ const HERO_DIR = path.join(REPO_ROOT, 'public/images/hero');
 const WIDTH = 1672;
 const HEIGHT = 941;
 
-const OPENAI_MODEL = 'gpt-image-1.5';
-const OPENAI_QUALITY = 'medium'; // low $0.01-ish / medium $0.05-ish / high $0.20-ish per image
+const OPENAI_MODEL = process.env.OPENAI_IMAGE_MODEL?.trim() || 'gpt-image-2.6-flare';
+const OPENAI_QUALITY = 'medium';
 const OPENAI_SIZE = '1536x1024'; // closest supported landscape size to 16:9; cropped to WIDTH x HEIGHT after
 
 const GEMINI_MODEL = 'gemini-3.1-flash-image';
@@ -108,7 +108,8 @@ Environment:
                    prepay credits (Buy credits on the billing page), a linked
                    card alone is not enough.
 
-Cost: OpenAI gpt-image-1.5 at medium quality is roughly $0.05-0.06/image.
+OPENAI_IMAGE_MODEL overrides the OpenAI model (default: gpt-image-2.6-flare).
+Pricing: https://openai.com/api/pricing/
 One API call per run — failures are not retried automatically.
 `);
 }
