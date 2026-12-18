@@ -35,7 +35,7 @@ git -C "$H" commit -m "articles: <basename> を dev-blog へ移して公開" && 
 npm run generate:hero -- --slug <basename> --theme "<記事のテーマを1〜2文で>"
 ```
 
-`OPENAI_API_KEY` があれば OpenAI（gpt-image-1.5, medium品質）で自動生成し、
+`OPENAI_API_KEY` があれば OpenAI（gpt-image-2.6-flare, medium品質）で自動生成し、
 `public/images/hero/<basename>.webp` に保存する。
 
 **クラウド（スマホから頼んだとき）では `NODE_USE_ENV_PROXY=1` を付けて実行する。**
@@ -345,5 +345,5 @@ X API は従量課金。
 - 記事の告知はURL入りの1投稿なので、約 $0.20
 - Articles の単価は非公開
 
-画像生成（OpenAI, gpt-image-1.5, medium品質）は1枚あたり約$0.05〜0.06。
+OpenAIのモデルは `OPENAI_IMAGE_MODEL` で変更できます。費用は[公式料金表](https://openai.com/api/pricing/)を確認してください。
 1記事1回、失敗しても自動リトライしないので、想定外の多重課金は起きない設計。
