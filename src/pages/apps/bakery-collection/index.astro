@@ -1,19 +1,173 @@
 ---
 import Base from '@layouts/Base.astro';
-import Page from '@layouts/Page.astro';
+
+const email = 'kawabata.apps@gmail.com';
+const dm = 'https://x.com/Yuki_K25';
+const privacy = '/apps/bakery-collection/privacy/';
+const stores = [
+  { device: 'iPhone', name: 'App Store', href: 'https://apps.apple.com/jp/app/id6840023267' },
+  { device: 'Android', name: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.yuki.bakerycollection' },
+];
 ---
-<Base meta_title="おいしいパン図鑑 サポート" description="おいしいパン図鑑の遊び方、サポート、広告の報告窓口。">
-  <Page title="おいしいパン図鑑 サポート">
-    <p>小さな工房でパンをこね、焼き上げ、お店に並べるゲームです。丸パン・バターロール・ミルクパンは手作りでき、材料の組み合わせを試すと図鑑のパンが増えていきます。</p>
-    <h2>セーブ・遊び方</h2>
-    <p>ゲームは自動で保存します。広告は希望した場合だけ視聴でき、ゲームや図鑑を進めるために広告を見る必要はありません。</p>
-    <h2>お問い合わせ・広告の報告</h2>
-    <p>不具合、プライバシー、不適切な広告は、<a href="https://x.com/Yuki_K25">開発者のX（@Yuki_K25）</a>のDMからお知らせください。広告の報告には表示された日時と広告の名前、不具合には機種・OS・再現手順があると確認しやすくなります。パスワードなどの秘密情報は送らないでください。</p>
-    <p><a href="/apps/bakery-collection/privacy/">プライバシーポリシー</a></p>
-    <section lang="en">
-      <h2>Bakery Collection support</h2>
-      <p>The game currently uses Japanese interface text. Progress is saved on the device. Watching ads is optional.</p>
-      <p>For a bug, privacy question or inappropriate ad, send a direct message to <a href="https://x.com/Yuki_K25">@Yuki_K25 on X</a>. Include the device and OS for a bug, or the ad name and approximate time for an ad report. <a href="/apps/bakery-collection/privacy/">Read the privacy policy.</a></p>
-    </section>
-  </Page>
+<Base
+  meta_title="おいしいパン図鑑 サポート"
+  description="おいしいパン図鑑の入手先と、初めての丸パンをこねて焼き、お店に並べるまでの遊び方。セーブや広告についてのお問い合わせもこちらから。"
+>
+  <div class="bakery">
+    {(['ja', 'en'] as const).map((lang) => {
+      const ja = lang === 'ja';
+      const contact = ja ? 'contact' : 'contact-en';
+      return (
+        <section id={lang} lang={lang} aria-labelledby={`title-${lang}`} tabindex="-1">
+          <nav aria-label={ja ? 'サポートのご案内' : 'Support links'}>
+            <a href={`#${contact}`}>{ja ? 'お問い合わせ・広告の報告' : 'Contact & ad reports'}</a>
+            {ja ? <a href="#en" lang="en">English ↓</a> : <a href="#ja" lang="ja">日本語 ↑</a>}
+          </nav>
+          <div class="intro">
+            <div>
+              <p class="label">{ja ? 'ゲームサポート' : 'Game support'}</p>
+              {ja ? <h1 class="page-title" id="title-ja">おいしいパン図鑑</h1>
+                  : <h2 class="page-title" id="title-en">Bakery Collection</h2>}
+            </div>
+            <svg viewBox="0 0 108 84" width="94" height="74" aria-hidden="true">
+              <ellipse cx="55" cy="72" rx="45" ry="6" fill="#a65f29" opacity=".15"/>
+              <path d="M12 52C8 33 29 13 55 13s44 17 42 38C94 81 19 83 12 52Z" fill="#d37a32" stroke="#90471f" stroke-width="2"/>
+              <path d="M13 46Q15 15 55 13C75 13 95 27 94 46S23 76 13 46Z" fill="#f2ae51"/>
+              <path d="M21 34Q37 8 69 18Q34 18 30 45Z" fill="#ffcf7d"/>
+              <path d="M22 30Q40 27 54 33Q66 20 81 22Q67 31 62 38Q77 45 81 55Q66 44 54 44Q43 46 35 57Q37 46 46 38Q39 33 22 30Z" fill="#ffefd1" stroke="#bc6229" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m24 48 2 1m4-6 1 1m40-12 2-1m7 7 3 1M49 57l2-2m8 2h3" stroke="#fff0cf" stroke-linecap="round" stroke-width="3"/>
+              <path d="m9 17 5 4M24 4l2 7m66 7 5-5" stroke="#cb7837" stroke-linecap="round" stroke-width="3"/>
+            </svg>
+          </div>
+          {ja
+            ? <p>丸パンから始めて、自分のパン屋さんを育てましょう。材料を組み合わせると、図鑑のパンが増えていきます。</p>
+            : <p>Bake bread, stock your shop and discover new recipes. <strong>The game is in Japanese only.</strong> The guide below shows the Japanese button labels.</p>}
+          <div class="stores">
+            {stores.map(({ name, device, href }) => (
+              <a href={href} aria-label={ja ? `${device}版を入手（${name}）` : `For ${device} — download from ${name}`}>
+                <span><small>{ja ? `${device}版を入手` : `For ${device}`}</small>{name}</span><span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+
+          {ja ? <>
+            <h2>はじめての丸パン</h2>
+            <ol role="list">
+              <li><strong>会話を進めて仕込む</strong>おばあちゃんとの会話をタップで進めます。赤い輪が生地に重なるたびに、生地をタップしてこねましょう。</li>
+              <li><strong>ふくらませて、形をつくる</strong>生地が点線までふくらんだらタップ。次は指で点をなぞり、十字に切り込みを入れます。</li>
+              <li><strong>焼き色を見て取り出す</strong>パンがきつね色になったら「取り出す！」を押します。</li>
+              <li><strong>お店に並べる</strong>焼き上がりの画面で「お店に並べる」を押すと、丸パンが棚に並び、販売が始まります。接客画面の「次の仕込み」で次のパンを選べます。</li>
+            </ol>
+            <h2>セーブと広告</h2>
+            <p>進み具合はこの端末に自動で保存されます。手作りの途中で工房に戻ったときは、「続きを焼く」で再開できます。</p>
+            <p>報酬付き広告の視聴は任意です。広告を見なくてもパンを焼いて、図鑑を完成させられます。</p>
+          </> : <>
+            <h3>Your first bread roll</h3>
+            <ol role="list">
+              <li><strong>Knead the dough</strong>Tap through Grandma’s story to start your first roll (<span lang="ja">丸パン</span>). Tap the dough each time the red ring lines up with it.</li>
+              <li><strong>Let it rise and shape it</strong>Tap when the dough reaches the dotted circle. Then trace the dots with your finger to score a cross on top.</li>
+              <li><strong>Bake until golden</strong>Tap <span lang="ja">「取り出す！」</span> to take the rolls out of the oven when they turn golden brown.</li>
+              <li><strong>Stock the shelf</strong>On the results screen, tap <span lang="ja">「お店に並べる」</span> to put the rolls on sale. Tap <span lang="ja">「次の仕込み」</span> at the counter to choose your next bread.</li>
+            </ol>
+            <h3>Saving and ads</h3>
+            <p>Progress saves automatically on this device. To resume a batch, tap <span lang="ja">「続きを焼く」</span> in the workshop.</p>
+            <p>Rewarded ads are optional. You can bake and complete the collection without watching ads.</p>
+          </>}
+          <div id={contact} tabindex="-1">
+            {ja ? <h2>お問い合わせ・広告の報告</h2> : <h3>Contact &amp; ad reports</h3>}
+            {ja
+              ? <p>不具合、プライバシーのご相談、不適切な広告のご報告は、メールまたはXのDMでお知らせください。</p>
+              : <p>Email us or send a direct message on X about bugs, privacy questions or inappropriate ads.</p>}
+            <div class="contacts">
+              <a href={`mailto:${email}`}>{email}</a>
+              <a href={dm}>{ja ? 'XのDM（@Yuki_K25）' : '@Yuki_K25 on X'}</a>
+            </div>
+            {ja
+              ? <p>不具合の際は機種・OS・再現手順を、広告の報告には表示日時と広告名をお書きください。パスワードなどの秘密情報は送らないでください。</p>
+              : <p>For bugs, include your device, OS and steps to reproduce the issue. For ads, include the ad name and when you saw it. Never send passwords or other secrets.</p>}
+            <a class="policy" href={privacy}>{ja ? 'プライバシーポリシー' : 'Privacy policy'}</a>
+          </div>
+        </section>
+      );
+    })}
+  </div>
 </Base>
+
+<style>
+  .bakery {
+    --ink: #4a2a1b;
+    --accent: #97401d;
+    --rule: #e2d5c5;
+    --button: #295843;
+    --button-text: #fffdf7;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+    margin-top: -2rem;
+    container-type: inline-size;
+  }
+  :global(.dark) .bakery {
+    --ink: #fff1d9;
+    --accent: #ffbb84;
+    --rule: #584739;
+    --button: #bde3c5;
+    --button-text: #102d23;
+  }
+  [id], a { scroll-margin-top: 8rem; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  nav, .intro, .contacts { display: flex; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
+  nav, .contacts { flex-wrap: wrap; }
+  nav { font-size: .9rem; border-bottom: 1px solid var(--rule); }
+  nav a, .contacts a, .policy { display: inline-flex; align-items: center; min-height: 44px; }
+  .intro { margin: 1.15rem 0 .6rem; }
+  .intro svg { flex: none; width: clamp(3.4rem, 16vw, 5.875rem); height: auto; }
+  .label { color: var(--accent); font-size: .875rem; font-weight: 700; }
+  .page-title, h2, h3, strong { color: var(--ink); }
+  .page-title { font-size: clamp(1.5rem, 6.9vw, 2.125rem); }
+  .stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); gap: .75rem; margin-top: 1.15rem; }
+  .stores a {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: .25rem;
+    background: var(--button);
+    color: var(--button-text);
+    border-radius: .7rem;
+    padding: .7rem clamp(.65rem, 3vw, 1.25rem);
+    text-decoration: none;
+    line-height: 1.45;
+    font-weight: 700;
+  }
+  .stores a:hover { filter: brightness(1.1); }
+  small { display: block; font-size: .8rem; font-weight: 500; }
+  h2:not(.page-title), h3 { font-size: 1.3rem; margin: 2rem 0 .5rem; line-height: 1.5; }
+  ol { counter-reset: steps; }
+  li { position: relative; padding: .8rem 0 .8rem 2.65rem; counter-increment: steps; }
+  li + li { border-top: 1px solid var(--rule); }
+  li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 0;
+    top: .9rem;
+    width: 1.85rem;
+    line-height: 1.85rem;
+    text-align: center;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  li strong { display: block; font-size: 1.0625rem; }
+  p + p { margin-top: .5rem; }
+  .contacts { justify-content: flex-start; margin-block: .5rem; }
+  .policy { margin-top: .5rem; }
+  section + section { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem; }
+  @container (max-width: 19rem) {
+    .stores [aria-hidden] { display: none; }
+  }
+  @container (max-width: 15rem) {
+    .intro svg { display: none; }
+    li { padding-left: 0; }
+    li::before { position: static; display: block; margin-bottom: .35rem; }
+  }
+</style>

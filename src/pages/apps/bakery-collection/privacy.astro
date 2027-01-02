@@ -6,9 +6,12 @@ import Page from '@layouts/Page.astro';
   <Page title="おいしいパン図鑑のプライバシーポリシー">
     <p>運営者は Yuki Kawabata です。このポリシーは、iOS・Android向けの「おいしいパン図鑑」に適用されます。</p>
     <h2>端末に保存する情報</h2>
-    <p>ゲームの進行状況、設定、広告報酬の受け取り記録は端末内に保存します。ゲームの利用にアカウント登録は不要です。バージョン1.2.0以降は年齢をお尋ねしません。1.1.0以前で入力した数字は保存・送信しておらず、端末に保存していた年齢の区分も、1.2.0以降は使用しません。</p>
+    <p>ゲームの進行状況、設定、広告報酬の受け取り記録は端末内に保存します。ゲームの利用にアカウント登録は不要です。バージョン1.2.0以降、ゲーム内で年齢の数字を入力する必要はありません。1.1.0以前で入力した数字は保存・送信しておらず、端末に保存していた年齢の区分も、1.2.0以降は使用しません。</p>
+    <h2>iOSでの年齢区分の確認</h2>
+    <p>iOS版1.4.1以降では、対応するiOSで、年齢区分の共有が必要かどうかをAppleの仕組みで確認します。必要な場合は、iOSが年齢区分の共有を求めます。アプリは年齢区分が共有されたかどうかだけを確認し、受け取った年齢区分を保存したり、広告・利用状況の集計サービスに送信したりしません。</p>
+    <p>確認中、共有を断った場合、確認できなかった場合は、広告のリクエストと匿名の利用状況の送信を止めます。その間もパン作りや図鑑の収集は続けられます。「年齢区分を再確認する」が表示されたら、そこからやり直せます。</p>
     <h2>任意の広告</h2>
-    <p>バージョン1.2.0以降は、すべての方が、希望したときだけ報酬付き広告を視聴できます。本アプリは子どもから大人までを対象とした一般向けのゲームです。年齢をお尋ねしないため、お子さまが遊ぶ場合にも配慮して、すべての広告リクエストを子ども向け（COPPA）かつ同意年齢未満の扱いにし、全年齢向け（G）の広告だけを、パーソナライズせずにリクエストします。広告を見なくても、パン作りや図鑑の収集はすべて楽しめます。1.1.0以前では、18歳以上と回答した方だけに広告を表示します。</p>
+    <p>報酬付き広告は、利用できるときにご自身で選んだ場合だけ再生されます。本アプリは子どもから大人までを対象とした一般向けのゲームです。お子さまが遊ぶ場合にも配慮して、すべての広告リクエストを子ども向け（COPPA）かつ同意年齢未満の扱いにし、全年齢向け（G）の広告だけを、パーソナライズせずにリクエストします。広告を見なくても、パン作りや図鑑の収集はすべて楽しめます。1.1.0以前では、18歳以上と回答した方だけに広告を表示します。</p>
     <p>本アプリはパーソナライズされていない広告をリクエストします。広告の配信・計測、不正防止、同意管理のため、Google AdMob と Google User Messaging Platform がIPアドレス、IPアドレスから推定されるおおまかな地域、端末またはアプリの識別子、広告の表示・操作、診断情報、同意の選択を処理する場合があります。Googleはこれらの情報を自社のプライバシーポリシーに従って保護・管理します。</p>
     <ul>
       <li><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの使用</a></li>
@@ -25,10 +28,16 @@ import Page from '@layouts/Page.astro';
     <p>地域に応じて「工房の設定」の「広告のプライバシー設定」から選択を見直し、同意を撤回できます。広告はいつでも利用せずに進められます。端末内のデータは、アプリを削除するか、Androidのアプリ情報からストレージのデータを消去すると削除できます。プライバシー、データ削除、広告についてのご相談は<a href="/apps/bakery-collection/">サポートページ</a>からご連絡ください。</p>
     <section lang="en">
       <h2>Privacy policy in English</h2>
-      <p>Yuki Kawabata operates Bakery Collection for iOS and Android. Game progress, settings and reward records stay on the device. No account is required. From version 1.2.0 the app does not ask for your age. Version 1.1.0 and earlier stored only an age category on the device, never the number entered; it is no longer used from 1.2.0.</p>
-      <p>From version 1.2.0, every player may choose to watch rewarded ads. The app is a general-audience game for all ages, not one made primarily for children. Because we do not ask for age and children may play, every ad request is tagged as child-directed (COPPA) and under the age of consent, limited to G-rated content, and non-personalized. Ads are always optional. In version 1.1.0 and earlier, ads are offered only to users who entered an age of 18 or older.</p>
+      <p>Yuki Kawabata operates Bakery Collection for iOS and Android. Game progress, settings and reward records stay on the device. No account is required. Since version 1.2.0, you do not need to enter your age in the game. Version 1.1.0 and earlier stored only an age category on the device, never the number entered; it is no longer used from 1.2.0.</p>
+      <h3>Age range checks on iOS</h3>
+      <p>Starting with app version 1.4.1 on supported versions of iOS, the app uses Apple’s service to check whether age range sharing is required. If it is, iOS asks you to share your age range. The app only checks whether a range was shared. It does not store the range or send it to advertising or analytics services.</p>
+      <p>While the check is pending, if you decline to share, or if the check fails, the app pauses ad requests and the transmission of anonymous usage statistics. You can still bake and collect bread. If you see <span lang="ja">「年齢区分を再確認する」</span>, tap it to retry the check.</p>
+      <h3>Optional ads</h3>
+      <p>When rewarded ads are available, you choose whether to watch them. The app is a general-audience game for all ages, not one made primarily for children. Because children may play, every ad request is tagged as child-directed (COPPA) and under the age of consent, limited to G-rated content, and non-personalized. Ads are always optional. In version 1.1.0 and earlier, ads are offered only to users who entered an age of 18 or older.</p>
       <p>The app requests non-personalized ads. Google AdMob and Google User Messaging Platform may process IP addresses, approximate location derived from IP, device or app identifiers, ad interaction, diagnostics and consent choices for ad delivery, measurement, fraud prevention and consent management. See <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=en">data use</a> and <a href="https://policies.google.com/technologies/retention?hl=en">retention policy</a>.</p>
+      <h3>Anonymous usage statistics</h3>
       <p>From version 1.1.0, the app sends anonymous usage statistics to improve the game: collection and workshop progress, shop rank and number of new-shop restarts, rough time to reach first actions, rough time away, ad load and viewing results, app version and operating system. It does not send coin balances, save data, age category, advertising identifiers or exact times. Players are distinguished by a hashed random identifier created on the device, never linked to names or contact details. The statistics are processed by <a href="https://telemetrydeck.com/privacy/">TelemetryDeck</a> and are not used for tracking. Turn off Send anonymous usage statistics in the workshop settings to stop sending them.</p>
+      <h3>Settings, deletion and contact</h3>
       <p>Where available, choose Ad Privacy Settings in the workshop to change or withdraw consent. You may always skip ads. To remove local data, delete the app, or clear its storage on Android. Contact <a href="/apps/bakery-collection/">support</a> with privacy, deletion or advertising questions.</p>
     </section>
   </Page>
