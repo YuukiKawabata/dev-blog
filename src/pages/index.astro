@@ -17,7 +17,7 @@ const latest = posts.slice(0, 10);
     <p class="section-label text-gray-900 dark:text-gray-100">Yuki</p>
     <div class="mt-5 flex items-end justify-between gap-8">
       <h1
-        class="text-[clamp(2.5rem,9vw,3.75rem)] font-black leading-[1.18] tracking-[-0.02em] text-gray-950 dark:text-white"
+        class="min-w-0 [overflow-wrap:anywhere] text-[clamp(2.5rem,9vw,3.75rem)] font-black leading-[1.18] tracking-[-0.02em] text-gray-950 dark:text-white"
       >
         日常に、<br />ひとつの工夫<span class="text-accent-500">。</span>
       </h1>
@@ -65,7 +65,7 @@ const latest = posts.slice(0, 10);
     <a href="/blog/" class="text-link mt-5 inline-block text-sm">すべての記事 →</a>
   </section>
 
-  <section class="mt-20" aria-labelledby="apps-heading">
+  <section class="mt-20 app-list" aria-labelledby="apps-heading">
     <h2 id="apps-heading" class="section-label">Apps</h2>
     <ul class="mt-5">
       {
@@ -76,7 +76,7 @@ const latest = posts.slice(0, 10);
               target="_blank"
               rel="noopener noreferrer"
               data-track={`app:${app.name}:home`}
-              class="group flex items-center gap-4 py-2.5"
+              class="app-link group flex items-center gap-4 py-2.5"
             >
               <img
                 src={app.icon}
@@ -87,10 +87,10 @@ const latest = posts.slice(0, 10);
                 decoding="async"
                 class="h-7 w-7 shrink-0 rounded-[8px] ring-1 ring-black/5 dark:ring-white/10"
               />
-              <span class="shrink-0 font-bold text-gray-900 transition-colors group-hover:text-accent-600 dark:text-gray-100 dark:group-hover:text-accent-400">
+              <span class="app-name shrink-0 font-bold text-gray-900 transition-colors group-hover:text-accent-600 dark:text-gray-100 dark:group-hover:text-accent-400">
                 {app.name}
               </span>
-              <span class="truncate text-sm text-gray-500 dark:text-gray-400">{app.tagline}</span>
+              <span class="app-tagline truncate text-sm text-gray-500 dark:text-gray-400">{app.tagline}</span>
               <span class="ml-auto text-gray-300 dark:text-gray-600" aria-hidden="true">
                 ↗
               </span>
@@ -102,3 +102,22 @@ const latest = posts.slice(0, 10);
     <a href="/apps/" class="text-link mt-5 inline-block text-sm">ほかの{otherAppNames.length}本も見る →</a>
   </section>
 </Base>
+
+<style>
+  .app-list { container-type: inline-size; }
+
+  @container (width < 20rem) {
+    .app-link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.25rem 0.5rem;
+    }
+    .app-name { overflow-wrap: anywhere; }
+    .app-tagline {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>
